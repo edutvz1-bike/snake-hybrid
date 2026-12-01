@@ -99,6 +99,7 @@
     leaderboard.hidden=false;
     showRankingButton.hidden=true; exitButton.hidden=true;
     gameoverRanking.hidden=true; monetization.hidden=true;
+    overlay.classList.remove("gameover-window");
     overlay.classList.add("hidden"); running=true; paused=false; stateEl.textContent="EM JOGO";
     playSound("start");
     last=performance.now(); cancelAnimationFrame(loop); loop=requestAnimationFrame(update);
@@ -117,6 +118,7 @@
     gameoverRanking.hidden=false;
     gameoverRanking.append(rankingPanel);
     monetization.hidden=false;
+    overlay.classList.add("gameover-window");
     overlay.classList.remove("hidden");
   }
   function rotate(){
