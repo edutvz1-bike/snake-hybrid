@@ -15,6 +15,12 @@
   const submitStatus = document.getElementById("tetris-submit-status");
   const leaderboard = document.getElementById("tetris-leaderboard");
   const rankingNote = document.getElementById("tetris-ranking-note");
+  const rankingPanel = document.querySelector(".tetris-ranking-panel");
+  const rankingHome = rankingPanel.parentElement;
+  const gameoverRanking = document.getElementById("tetris-gameover-ranking");
+  const showRankingButton = document.getElementById("tetris-show-ranking");
+  const exitButton = document.getElementById("tetris-exit");
+  const monetization = document.getElementById("tetris-monetization");
   let lastScore = 0;
   const COLS = 10, ROWS = 20, SIZE = 30;
   const COLORS = { I:"#8fae70", O:"#617d48", T:"#3e6038", S:"#78935a", Z:"#526d42", J:"#9bb47c", L:"#304d30" };
@@ -47,6 +53,10 @@
   }
   function start(){
     if(gameOver) reset();
+    if(rankingPanel.parentElement!==rankingHome) rankingHome.append(rankingPanel);
+    leaderboard.hidden=false;
+    showRankingButton.hidden=true; exitButton.hidden=true;
+    gameoverRanking.hidden=true; monetization.hidden=true;
     overlay.classList.add("hidden"); running=true; paused=false; stateEl.textContent="EM JOGO";
     last=performance.now(); cancelAnimationFrame(loop); loop=requestAnimationFrame(update);
   }
@@ -57,7 +67,13 @@
     submitStatus.textContent=score>0?"Digite seu nome e envie sua pontuação para o ranking mundial.":"Faça uma partida com pontos para participar do ranking.";
     title.textContent="Fim de jogo!";
     message.textContent="Você fez "+score+" pontos e completou "+lines+" linhas.";
-    startButton.textContent="JOGAR NOVAMENTE →"; overlay.classList.remove("hidden");
+    startButton.textContent="JOGAR NOVAMENTE →";
+    exitButton.hidden=false; showRankingButton.hidden=false;
+    leaderboard.hidden=true;
+    gameoverRanking.hidden=true;
+    gameoverRanking.append(rankingPanel);
+    monetization.hidden=false;
+    overlay.classList.remove("hidden");
   }
   function rotate(){
     const rotated=piece.shape[0].map((_,i)=>piece.shape.map(row=>row[i]).reverse());
@@ -132,6 +148,19 @@
     if(name==="rotate")rotate();
   }
   startButton.addEventListener("click",start);
+  exitButton.addEventListener("click",()=>{ window.location.href="/"; });
+  showRankingButton.addEventListener("click",()=>{
+    leaderboard.hidden=false;
+    gameoverRanking.hidden=false;
+    loadTetrisLeaderboard();
+    gameoverRanking.scrollIntoView({block:"nearest",behavior:"smooth"});
+  });
+  document.getElementById("tetris-copy-pix").addEventListener("click",async()=>{
+    const key=document.getElementById("tetris-pix-key").textContent.trim();
+    const status=document.getElementById("tetris-pix-status");
+    try{await navigator.clipboard.writeText(key);status.textContent="Chave PIX copiada! Obrigado por apoiar o projeto. ❤️";}
+    catch(_){status.textContent="Não foi possível copiar automaticamente. Selecione e copie a chave acima.";}
+  });
   document.querySelectorAll("[data-tetris]").forEach(button=>{if(button!==downButton)button.addEventListener("click",()=>action(button.dataset.tetris));});
   document.getElementById("tetris-pause").addEventListener("click",pause);
   document.addEventListener("keydown",event=>{
