@@ -1,4 +1,4 @@
-const CACHE_NAME = "snake-hybrid-offline-v17";
+const CACHE_NAME = "snake-hybrid-offline-v18";
 const APP_FILES = [
   "/", "/index.html", "/style.css?v=9",
   "/game.js?v=6", "/selection.js?v=1",
@@ -9,7 +9,16 @@ const APP_FILES = [
 self.addEventListener("install", event => {
   event.waitUntil(
     caches.open(CACHE_NAME)
-      .then(cache => Promise.allSettled(APP_FILES.map(file => cache.add(file))))
+      .then(async cache => {
+        await Promise.allSettled(APP_FILES.map(async file => {
+          try {
+            const response = await fetch(file, { cache: "reload" });
+            if (response.ok && !response.redirected && response.type !== "opaqueredirect") {
+              await cache.put(file, response);
+            }
+          } catch (_) {}
+        }));
+      })
       .then(() => self.skipWaiting())
   );
 });
@@ -34,7 +43,7 @@ self.addEventListener("fetch", event => {
     if (cached) return cached;
     try {
       const response = await fetch(request);
-      if (response.ok) {
+      if (response.ok && !response.redirected && response.type !== "opaqueredirect") {
         const copy = response.clone();
         caches.open(CACHE_NAME).then(cache => cache.put(request, copy));
       }
