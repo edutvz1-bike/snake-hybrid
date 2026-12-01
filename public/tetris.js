@@ -10,6 +10,12 @@
   const linesEl = document.getElementById("tetris-lines");
   const levelEl = document.getElementById("tetris-level");
   const bestEl = document.getElementById("tetris-best");
+  const rankName = document.getElementById("tetris-player-name");
+  const submitRank = document.getElementById("tetris-submit-score");
+  const submitStatus = document.getElementById("tetris-submit-status");
+  const leaderboard = document.getElementById("tetris-leaderboard");
+  const rankingNote = document.getElementById("tetris-ranking-note");
+  let lastScore = 0;
   const COLS = 10, ROWS = 20, SIZE = 30;
   const COLORS = { I:"#8fae70", O:"#617d48", T:"#3e6038", S:"#78935a", Z:"#526d42", J:"#9bb47c", L:"#304d30" };
   const SHAPES = {
@@ -35,6 +41,7 @@
   }
   function reset(){
     board=emptyBoard(); score=0; lines=0; level=1; gameOver=false; paused=false;
+    lastScore=0; submitRank.disabled=true; submitStatus.textContent="Finalize uma partida para enviar seus pontos.";
     scoreEl.textContent="000000"; linesEl.textContent="00"; levelEl.textContent="01";
     piece=newPiece(); draw();
   }
@@ -46,6 +53,8 @@
   function finish(){
     running=false; gameOver=true; cancelAnimationFrame(loop); stateEl.textContent="FIM DE JOGO";
     if(score>best){best=score;localStorage.setItem("retro-tetris-best-v1",String(best));bestEl.textContent=String(best).padStart(6,"0");}
+    lastScore=score; submitRank.disabled=score<1;
+    submitStatus.textContent=score>0?"Digite seu nome e envie sua pontuação para o ranking mundial.":"Faça uma partida com pontos para participar do ranking.";
     title.textContent="Fim de jogo!";
     message.textContent="Você fez "+score+" pontos e completou "+lines+" linhas.";
     startButton.textContent="JOGAR NOVAMENTE →"; overlay.classList.remove("hidden");
@@ -68,6 +77,14 @@
   function move(dx,dy=0){if(!running||paused)return;if(!collide(piece,dx,dy)){piece.x+=dx;piece.y+=dy;draw();return true;}if(dy===1)lock();return false;}
   function softDrop(){if(!running||paused)return;if(move(0,1)){score++;scoreEl.textContent=String(score).padStart(6,"0");}}
   function hardDrop(){if(!running||paused)return;let distance=0;while(!collide(piece,0,1)){piece.y++;distance++;}score+=distance*2;scoreEl.textContent=String(score).padStart(6,"0");lock();draw();}
+  let holdTimer=null;
+  function stopHold(){if(holdTimer!==null){clearInterval(holdTimer);holdTimer=null;}}
+  function startHoldDown(event){event.preventDefault();if(!running||paused)return;stopHold();softDrop();holdTimer=setInterval(softDrop,55);}
+  const downButton=document.querySelector('[data-tetris="down"]');
+  downButton.addEventListener("pointerdown",startHoldDown);
+  ["pointerup","pointerleave","pointercancel","lostpointercapture"].forEach(type=>downButton.addEventListener(type,stopHold));
+  window.addEventListener("blur",stopHold);
+  document.addEventListener("visibilitychange",()=>{if(document.hidden)stopHold();});
   function update(now){
     if(!running||paused)return;
     const delta=now-last;last=now;dropCounter+=delta;
@@ -105,11 +122,10 @@
   }
   startButton.addEventListener("click",start);
   document.querySelectorAll("[data-tetris]").forEach(button=>{if(button!==downButton)button.addEventListener("click",()=>action(button.dataset.tetris));});
-  document.getElementById("tetris-drop").addEventListener("click",hardDrop);
   document.getElementById("tetris-pause").addEventListener("click",pause);
   document.addEventListener("keydown",event=>{
     if(event.target instanceof HTMLElement&&/^(INPUT|TEXTAREA|SELECT)$/.test(event.target.tagName))return;
-    const keys={ArrowLeft:"left",ArrowRight:"right",ArrowDown:"down",ArrowUp:"rotate"};
+    const keys={ArrowLeft:"left",ArrowRight:"right",ArrowUp:"rotate"};
     if(keys[event.key]){event.preventDefault();action(keys[event.key]);}
     if(event.key==="ArrowDown"){event.preventDefault();action("down");}
     if(event.code==="Space"){event.preventDefault();hardDrop();}
