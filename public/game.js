@@ -13,7 +13,7 @@
   const gameoverExitButton = document.getElementById("gameover-exit");
   const pauseGameButton = document.getElementById("pause-game");
   const scoreEl = document.getElementById("score");
-  const bestEl = document.getElementById("best");
+  const rankingBestEl = document.getElementById("ranking-best");
   const stateEl = document.getElementById("game-state");
   const modeLabel = document.getElementById("mode-label");
   const soundButton = document.getElementById("sound-toggle");
@@ -46,7 +46,7 @@
   let running = false, paused = false, gameOver = false, phaseTransition = false, countdownActive = false, phase = 1, timer = null, countdownTimer = null, soundOn = true;
   let audioContext = null, lastScore = 0, touchStart = null;
 
-  bestEl.textContent = formatScore(best);
+  rankingBestEl.textContent = "---";
   draw();
 
   function formatScore(value) { return String(value).padStart(3, "0"); }
@@ -139,7 +139,7 @@
       food = randomFood();
       if (score > best) {
         best = score; localStorage.setItem(STORAGE_KEY, String(best));
-        bestEl.textContent = formatScore(best);
+
       }
       if (score % 10 === 0) {
         phase = Math.floor(score / 10) + 1;
@@ -271,6 +271,7 @@
       const response = await fetch("/api/leaderboard");
       if (!response.ok) throw new Error("API indisponível");
       const data = await response.json();
+      rankingBestEl.textContent = data.scores?.length ? formatScore(Number(data.scores[0].score) || 0) : "---";
       const lists = [leaderboardEl, gameoverLeaderboard];
       lists.forEach(list => {
         list.replaceChildren();
@@ -292,6 +293,7 @@
       rankingNote.textContent = "Ranking global atualizado.";
       gameoverRankingNote.textContent = "Ranking mundial atualizado.";
     } catch (_) {
+      rankingBestEl.textContent = "---";
       [leaderboardEl, gameoverLeaderboard].forEach(list => {
         list.replaceChildren();
         const li = document.createElement("li");
