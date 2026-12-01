@@ -32,8 +32,13 @@
   // Cadastre a chave PIX aqui antes de publicar a monetização.
   const PIX_KEY = "53c3f6ec-93e4-4287-983f-ea927c897f61";
 
-  const CELLS = 24;
-  const CELL = canvas.width / CELLS;
+  const CLASSIC_CELLS = 24;
+  const SHORT_CELLS = 16;
+  let CELLS = CLASSIC_CELLS;
+  let CELL = canvas.width / CELLS;
+  let boardOffset = 0;
+  let gameMode = "classic";
+  const modePicker = document.getElementById("mode-picker");
   const STORAGE_KEY = "snake-hybrid-best-v1";
   let snake, food, direction, nextDirection, score, best = Number(localStorage.getItem(STORAGE_KEY) || 0);
   let running = false, paused = false, gameOver = false, phaseTransition = false, phase = 1, timer = null, soundOn = true;
@@ -43,6 +48,11 @@
   draw();
 
   function formatScore(value) { return String(value).padStart(3, "0"); }
+  function configureBoard() {
+    CELLS = gameMode === "short" ? SHORT_CELLS : CLASSIC_CELLS;
+    CELL = canvas.width / CELLS;
+    boardOffset = (canvas.width - CELLS * CELL) / 2;
+  }
   function randomFood() {
     let point;
     do { point = { x: Math.floor(Math.random() * CELLS), y: Math.floor(Math.random() * CELLS) }; }
@@ -50,7 +60,9 @@
     return point;
   }
   function reset() {
-    snake = [{x:11,y:12},{x:10,y:12},{x:9,y:12},{x:8,y:12}];
+    configureBoard();
+    const center = Math.floor(CELLS / 2);
+    snake = [{x:center,y:center},{x:center-1,y:center},{x:center-2,y:center},{x:center-3,y:center}];
     direction = {x:1,y:0}; nextDirection = {x:1,y:0};
     score = 0; phase = 1; phaseTransition = false; scoreEl.textContent = formatScore(score);
     food = randomFood(); gameOver = false; paused = false;
@@ -61,6 +73,7 @@
   function start() {
     if (submitPanel.parentElement === overlayCard) appShell.insertBefore(submitPanel, gameLayout);
     appShell.classList.add("is-playing");
+    modePicker.hidden = true;
     gameoverExitButton.hidden = true;
     if (phaseTransition) {
       phaseTransition = false;
@@ -166,27 +179,35 @@
   }
   function draw() {
     ctx.fillStyle = "#b5c99a"; ctx.fillRect(0,0,canvas.width,canvas.height);
-    ctx.strokeStyle = "rgba(39,60,39,.08)"; ctx.lineWidth = 1;
+    const boardSize = CELLS * CELL;
+    ctx.fillStyle = "#a9c08d";
+    ctx.fillRect(boardOffset,boardOffset,boardSize,boardSize);
+    ctx.strokeStyle = "rgba(39,60,39,.12)"; ctx.lineWidth = 1;
     for (let i=0;i<=CELLS;i++) {
-      ctx.beginPath(); ctx.moveTo(i*CELL,0); ctx.lineTo(i*CELL,canvas.height); ctx.stroke();
-      ctx.beginPath(); ctx.moveTo(0,i*CELL); ctx.lineTo(canvas.width,i*CELL); ctx.stroke();
+      const pos = boardOffset + i*CELL;
+      ctx.beginPath(); ctx.moveTo(pos,boardOffset); ctx.lineTo(pos,boardOffset+boardSize); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(boardOffset,pos); ctx.lineTo(boardOffset+boardSize,pos); ctx.stroke();
     }
+    ctx.strokeStyle = "#273c27"; ctx.lineWidth = gameMode === "short" ? 5 : 2;
+    ctx.strokeRect(boardOffset+1,boardOffset+1,boardSize-2,boardSize-2);
     if (food) {
-      ctx.fillStyle = "#263d28"; ctx.fillRect(food.x*CELL+4,food.y*CELL+4,CELL-8,CELL-8);
-      ctx.fillStyle = "#5b7b48"; ctx.fillRect(food.x*CELL+7,food.y*CELL+7,5,5);
+      const fx = boardOffset + food.x*CELL, fy = boardOffset + food.y*CELL;
+      ctx.fillStyle = "#263d28"; ctx.fillRect(fx+4,fy+4,CELL-8,CELL-8);
+      ctx.fillStyle = "#5b7b48"; ctx.fillRect(fx+7,fy+7,5,5);
     }
     if (snake) snake.forEach((part,index) => {
+      const x = boardOffset + part.x*CELL, y = boardOffset + part.y*CELL;
       const pad = index === 0 ? 2 : 3;
       ctx.fillStyle = index === 0 ? "#1e3521" : "#304d30";
-      ctx.fillRect(part.x*CELL+pad,part.y*CELL+pad,CELL-pad*2,CELL-pad*2);
+      ctx.fillRect(x+pad,y+pad,CELL-pad*2,CELL-pad*2);
       if (index === 0) {
         ctx.fillStyle = "#b5c99a";
         if (direction.x !== 0) {
-          ctx.fillRect(part.x*CELL+(direction.x>0?CELL-7:4),part.y*CELL+6,2,2);
-          ctx.fillRect(part.x*CELL+(direction.x>0?CELL-7:4),part.y*CELL+14,2,2);
+          ctx.fillRect(x+(direction.x>0?CELL-7:4),y+6,2,2);
+          ctx.fillRect(x+(direction.x>0?CELL-7:4),y+14,2,2);
         } else {
-          ctx.fillRect(part.x*CELL+6,part.y*CELL+(direction.y>0?CELL-7:4),2,2);
-          ctx.fillRect(part.x*CELL+14,part.y*CELL+(direction.y>0?CELL-7:4),2,2);
+          ctx.fillRect(x+6,y+(direction.y>0?CELL-7:4),2,2);
+          ctx.fillRect(x+14,y+(direction.y>0?CELL-7:4),2,2);
         }
       }
     });
@@ -284,6 +305,18 @@
     if (Math.max(Math.abs(dx),Math.abs(dy))>18) setDirection(Math.abs(dx)>Math.abs(dy)?(dx>0?"right":"left"):(dy>0?"down":"up"));
     touchStart=null;
   });
+  document.querySelectorAll(".mode-option").forEach(button => {
+    button.addEventListener("click", () => {
+      if (running || paused) return;
+      gameMode = button.dataset.mode;
+      document.querySelectorAll(".mode-option").forEach(option => {
+        const selected = option === button;
+        option.classList.toggle("selected", selected);
+        option.setAttribute("aria-pressed", String(selected));
+      });
+      reset();
+    });
+  });
   startButton.addEventListener("click", () => { if (paused) pause(); else start(); });
   gameoverExitButton.addEventListener("click", () => {
     overlay.classList.remove("hidden");
@@ -292,8 +325,9 @@
     showWorldRankingButton.hidden = true;
     gameoverExitButton.hidden = true;
     if (submitPanel.parentElement === overlayCard) appShell.insertBefore(submitPanel, gameLayout);
-    overlayTitle.textContent = "Preparado?";
-    overlayText.textContent = "Use as setas ou os controles para começar.";
+    overlayTitle.textContent = "Escolha sua pista";
+    overlayText.textContent = "Selecione o percurso para começar a jogar.";
+    modePicker.hidden = false;
     startButton.textContent = "JOGAR AGORA →";
     stateEl.textContent = "PRONTO";
     appShell.classList.remove("is-playing");
