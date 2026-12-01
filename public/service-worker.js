@@ -42,7 +42,10 @@ self.addEventListener("fetch", event => {
       || (request.mode === "navigate" ? await caches.match("/index.html") : null);
     if (cached) return cached;
     try {
-      const response = await fetch(request);
+      let response = await fetch(request);
+      if (response.redirected && response.url) {
+        response = await fetch(response.url);
+      }
       if (response.ok && !response.redirected && response.type !== "opaqueredirect") {
         const copy = response.clone();
         caches.open(CACHE_NAME).then(cache => cache.put(request, copy));
