@@ -14,6 +14,7 @@
   const scoreEl = document.getElementById("score");
   const bestEl = document.getElementById("best");
   const stateEl = document.getElementById("game-state");
+  const modeLabel = document.getElementById("mode-label");
   const soundButton = document.getElementById("sound-toggle");
   const submitButton = document.getElementById("submit-score");
   const submitStatus = document.getElementById("submit-status");
@@ -52,6 +53,7 @@
     CELLS = gameMode === "short" ? SHORT_CELLS : CLASSIC_CELLS;
     CELL = canvas.width / CLASSIC_CELLS;
     boardOffset = (canvas.width - CELLS * CELL) / 2;
+    modeLabel.textContent = gameMode === "short" ? "SNAKE CURTO" : "SNAKE CLÁSSICO";
   }
   function randomFood() {
     let point;
@@ -178,9 +180,10 @@
     if (!running && !gameOver) start();
   }
   function draw() {
-    ctx.fillStyle = "#b5c99a"; ctx.fillRect(0,0,canvas.width,canvas.height);
+    ctx.fillStyle = gameMode === "short" ? "#82966f" : "#b5c99a";
+    ctx.fillRect(0,0,canvas.width,canvas.height);
     const boardSize = CELLS * CELL;
-    ctx.fillStyle = "#a9c08d";
+    ctx.fillStyle = gameMode === "short" ? "#c4d7a5" : "#a9c08d";
     ctx.fillRect(boardOffset,boardOffset,boardSize,boardSize);
     ctx.strokeStyle = "rgba(39,60,39,.12)"; ctx.lineWidth = 1;
     for (let i=0;i<=CELLS;i++) {
@@ -188,8 +191,9 @@
       ctx.beginPath(); ctx.moveTo(pos,boardOffset); ctx.lineTo(pos,boardOffset+boardSize); ctx.stroke();
       ctx.beginPath(); ctx.moveTo(boardOffset,pos); ctx.lineTo(boardOffset+boardSize,pos); ctx.stroke();
     }
-    ctx.strokeStyle = "#273c27"; ctx.lineWidth = gameMode === "short" ? 5 : 2;
-    ctx.strokeRect(boardOffset+1,boardOffset+1,boardSize-2,boardSize-2);
+    ctx.strokeStyle = gameMode === "short" ? "#172b1b" : "#273c27";
+    ctx.lineWidth = gameMode === "short" ? 9 : 2;
+    ctx.strokeRect(boardOffset+2,boardOffset+2,boardSize-4,boardSize-4);
     if (food) {
       const fx = boardOffset + food.x*CELL, fy = boardOffset + food.y*CELL;
       ctx.fillStyle = "#263d28"; ctx.fillRect(fx+4,fy+4,CELL-8,CELL-8);
