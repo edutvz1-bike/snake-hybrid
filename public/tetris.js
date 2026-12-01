@@ -22,6 +22,48 @@
   const exitButton = document.getElementById("tetris-exit");
   const monetization = document.getElementById("tetris-monetization");
   let lastScore = 0;
+  // Efeitos sonoros retrô gerados no navegador (sem arquivos externos).
+  let soundOn = localStorage.getItem("retro-tetris-sound") !== "off";
+  let audioContext = null;
+  const soundButton = document.getElementById("tetris-sound-toggle");
+  function updateSoundButton() {
+    soundButton.textContent = soundOn ? "♫ SOM ON" : "♫ SOM OFF";
+    soundButton.setAttribute("aria-pressed", String(soundOn));
+  }
+  function playSound(kind) {
+    if (!soundOn) return;
+    try {
+      audioContext ||= new (window.AudioContext || window.webkitAudioContext)();
+      if (audioContext.state === "suspended") audioContext.resume();
+      const now = audioContext.currentTime;
+      const patterns = {
+        move: [[220, .045, .035]], rotate: [[440, .065, .055]],
+        drop: [[180, .09, .07]], lock: [[260, .055, .045]],
+        line: [[523, .07, .06], [659, .07, .075], [784, .12, .09]],
+        start: [[392, .07, .055], [587, .1, .075]],
+        over: [[392, .1, .07], [294, .13, .08], [196, .22, .09]]
+      };
+      (patterns[kind] || []).forEach(([frequency, duration, volume], index) => {
+        const oscillator = audioContext.createOscillator();
+        const gain = audioContext.createGain();
+        const at = now + index * .085;
+        oscillator.type = "square";
+        oscillator.frequency.setValueAtTime(frequency, at);
+        gain.gain.setValueAtTime(volume, at);
+        gain.gain.exponentialRampToValueAtTime(.001, at + duration);
+        oscillator.connect(gain); gain.connect(audioContext.destination);
+        oscillator.start(at); oscillator.stop(at + duration + .01);
+      });
+    } catch (_) { /* áudio opcional quando o navegador não oferece Web Audio */ }
+  }
+  soundButton.addEventListener("click", () => {
+    soundOn = !soundOn;
+    localStorage.setItem("retro-tetris-sound", soundOn ? "on" : "off");
+    updateSoundButton();
+    if (soundOn) playSound("start");
+  });
+  updateSoundButton();
+
   const COLS = 10, ROWS = 20, SIZE = 30;
   const COLORS = { I:"#8fae70", O:"#617d48", T:"#3e6038", S:"#78935a", Z:"#526d42", J:"#9bb47c", L:"#304d30" };
   const SHAPES = {
@@ -57,13 +99,13 @@
     leaderboard.hidden=false;
     showRankingButton.hidden=true; exitButton.hidden=true;
     gameoverRanking.hidden=true; monetization.hidden=true;
-    overlay.classList.add("hidden"); running=true; paused=false; stateEl.textContent="EM JOGO";
+    overlay.classList.add("hidden"); running=true; paused=false; stateEl.textContent="EM JOGO";\n    playSound("start");
     last=performance.now(); cancelAnimationFrame(loop); loop=requestAnimationFrame(update);
   }
   function finish(){
     running=false; gameOver=true; cancelAnimationFrame(loop); stateEl.textContent="FIM DE JOGO";
     if(score>best){best=score;localStorage.setItem("retro-tetris-best-v1",String(best));bestEl.textContent=String(best).padStart(6,"0");}
-    lastScore=score; submitRank.disabled=score<1;
+    lastScore=score; submitRank.disabled=score<1;\n    playSound("over");
     submitStatus.textContent=score>0?"Digite seu nome e envie sua pontuação para o ranking mundial.":"Faça uma partida com pontos para participar do ranking.";
     title.textContent="Fim de jogo!";
     message.textContent="Você fez "+score+" pontos e completou "+lines+" linhas.";
@@ -86,13 +128,13 @@
     piece.shape.forEach((row,y)=>row.forEach((value,x)=>{if(value&&piece.y+y>=0)board[piece.y+y][piece.x+x]=COLORS[piece.type];}));
     let cleared=0;
     for(let y=ROWS-1;y>=0;y--) if(board[y].every(Boolean)){board.splice(y,1);board.unshift(Array(COLS).fill(null));cleared++;y++;}
-    if(cleared){const points=[0,100,300,500,800][cleared]||cleared*200;score+=points*level;lines+=cleared;level=Math.floor(lines/10)+1;scoreEl.textContent=String(score).padStart(6,"0");linesEl.textContent=String(lines).padStart(2,"0");levelEl.textContent=String(level).padStart(2,"0");}
+    if(cleared){playSound("line");const points=[0,100,300,500,800][cleared]||cleared*200;score+=points*level;lines+=cleared;level=Math.floor(lines/10)+1;scoreEl.textContent=String(score).padStart(6,"0");linesEl.textContent=String(lines).padStart(2,"0");levelEl.textContent=String(level).padStart(2,"0");}
     piece=newPiece();
     if(collide(piece)) finish();
   }
-  function move(dx,dy=0){if(!running||paused)return;if(!collide(piece,dx,dy)){piece.x+=dx;piece.y+=dy;draw();return true;}if(dy===1)lock();return false;}
+  function move(dx,dy=0){if(!running||paused)return;if(!collide(piece,dx,dy)){piece.x+=dx;piece.y+=dy;if(dy===0)playSound("move");draw();return true;}if(dy===1)lock();return false;}
   function softDrop(){if(!running||paused)return;if(move(0,1)){score++;scoreEl.textContent=String(score).padStart(6,"0");}}
-  function hardDrop(){if(!running||paused)return;let distance=0;while(!collide(piece,0,1)){piece.y++;distance++;}score+=distance*2;scoreEl.textContent=String(score).padStart(6,"0");lock();draw();}
+  function hardDrop(){if(!running||paused)return;playSound("drop");let distance=0;while(!collide(piece,0,1)){piece.y++;distance++;}score+=distance*2;scoreEl.textContent=String(score).padStart(6,"0");lock();draw();}
   let holdTimer=null;
   function stopHold(){if(holdTimer!==null){clearInterval(holdTimer);holdTimer=null;}}
   function startHoldDown(event){
