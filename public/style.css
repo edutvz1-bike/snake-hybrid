@@ -914,3 +914,48 @@ body {
   .game-choice small { font-size: 10px; }
   .choice-cta { font-size: 8px; }
 }
+
+
+/* Botões de áudio e retorno padronizados entre Snake 3310 e Tetris. */
+.arcade-toggle-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 34px;
+  padding: 7px 11px;
+  border: 1px solid #405542;
+  border-radius: 6px;
+  color: var(--lime);
+  background: #1a2a1d;
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: .06em;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.arcade-toggle-button[aria-pressed="false"] {
+  color: var(--muted);
+  border-color: var(--line);
+}
+.stats-row .arcade-toggle-button { align-self: center; }
+.exit-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 34px;
+  padding: 7px 12px;
+  border: 1px solid #8a554d;
+  border-radius: 6px;
+  color: #ffd2c9;
+  background: #3a211e;
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: .1em;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+  touch-action: manipulation;
+}
