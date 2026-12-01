@@ -1,4 +1,4 @@
-.tetris-shell { max-width: 960px; padding-top: 4px; }
+.tetris-shell { max-width: 960px; padding-top: 14px; }
 .back-games { display: inline-block; margin: 8px 0 12px; color: var(--lime); text-decoration: none; font-size: 10px; font-weight: 900; letter-spacing: .1em; }
 .tetris-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(240px, .7fr); gap: 22px; align-items: start; max-width: 760px; margin: auto; }
 .tetris-main { min-width: 0; }
@@ -61,7 +61,7 @@
 .tetris-best { display:block; margin-top:5px; color:var(--lime); font:700 20px ui-monospace,monospace; }
 .tetris-pad button:active { transform:translateY(2px); }
 @media (max-width:700px) {
-  .tetris-shell { padding:5px 8px 12px; }
+  .tetris-shell { padding:15px 8px 12px; }
   .tetris-layout { grid-template-columns:minmax(0,1fr) minmax(104px,30%); gap:8px; max-width:600px; }
   .tetris-layout .side-column { display:flex; gap:7px; }
   .tetris-layout .side-column > .panel:not(.tetris-stats-panel):not(.tetris-ranking-panel) { display:none; }
