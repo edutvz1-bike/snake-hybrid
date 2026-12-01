@@ -4,14 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#101812">
-  <meta name="description" content="Snake Hybrid — o clássico Snake com uma pegada retrô moderna.">
-  <title>Snake Hybrid</title>
+  <meta name="description" content="Snake 3310 — jogo retrô inspirado no Nokia 3310.">
+  <title>Snake 3310</title>
   <link rel="icon" href="/snake-hybrid-icon-180x180.png" type="image/png" sizes="180x180">
   <link rel="apple-touch-icon" href="/snake-hybrid-icon-180x180.png" sizes="180x180">
   <link rel="manifest" href="/manifest.webmanifest">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="apple-mobile-web-app-title" content="Snake Hybrid">
+  <meta name="apple-mobile-web-app-title" content="Snake 3310">
   <link rel="stylesheet" href="/style.css">
 </head>
 <body>
@@ -41,7 +41,7 @@
         </div>
 
         <div class="screen-frame">
-          <div class="screen-topline"><span id="mode-label">SNAKE CLÁSSICO</span><span id="game-state">PRONTO</span></div>
+          <div class="screen-topline"><span id="mode-label">SNAKE 3310</span><span id="game-state">PRONTO</span></div>
           <div class="screen-bezel">
             <canvas id="game" width="480" height="480" aria-label="Área do jogo Snake"></canvas>
             <div id="overlay" class="overlay">
@@ -49,11 +49,7 @@
                 <span class="overlay-icon">▦</span>
                 <p class="overlay-kicker">SNAKE HYBRID</p>
                 <h2 id="overlay-title">Escolha sua pista</h2>
-                <p id="overlay-text">Escolha entre a pista clássica e o formato compacto inspirado no Nokia 3310.</p>
-                <div id="mode-picker" class="mode-picker" aria-label="Escolha a modalidade">
-                  <button class="mode-option selected" data-mode="classic" type="button" aria-pressed="true"><strong>SNAKE CLÁSSICO</strong><span>Pista original</span></button>
-                  <button class="mode-option" data-mode="mini" type="button" aria-pressed="false"><strong>SNAKE MINI</strong><span>Tela estilo Nokia 3310</span></button>
-                </div>
+                <p id="overlay-text">A versão retrô inspirada no Nokia 3310. Pegue a comida, cresça e evite as paredes e seu próprio corpo.</p>
                 <div class="overlay-actions"><button id="start-button" class="primary-button" type="button">JOGAR AGORA <span>→</span></button><button id="gameover-exit" class="gameover-exit-button" type="button" hidden>VOLTAR</button></div>
                 <button id="show-world-ranking" class="ranking-view-button" type="button" hidden>VER RANKING MUNDIAL</button>
                 <section id="gameover-ranking" class="gameover-ranking hidden" aria-label="Ranking Mundial">
