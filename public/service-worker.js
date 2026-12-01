@@ -51,7 +51,7 @@ self.addEventListener("fetch", event => {
           }
           return response;
         })
-        .catch(() => caches.match("/index.html").then(cached => cached || Response.error()))
+        .catch(() => caches.match(request).then(cached => cached || caches.match(url.pathname)).then(cached => cached || caches.match("/index.html")).then(cached => cached || Response.error()))
     );
     return;
   }
