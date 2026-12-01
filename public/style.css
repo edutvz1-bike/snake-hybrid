@@ -379,7 +379,6 @@ body {
 /* Durante a partida no celular, mostrar somente o tabuleiro e os controles. */
 @media (max-width: 760px) {
   .app-shell.is-playing .submit-panel-top,
-  .app-shell.is-playing .stats-row,
   .app-shell.is-playing .screen-topline,
   .app-shell.is-playing .screen-bottom {
     display: none !important;
@@ -396,8 +395,29 @@ body {
     width: 100%;
   }
 
+  .app-shell.is-playing .stats-row {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: min(100%, 420px);
+    margin: 0 auto 8px;
+  }
+
+  .app-shell.is-playing .stat-card {
+    min-height: 54px;
+    padding: 7px 10px;
+  }
+
+  .app-shell.is-playing .stat-card span {
+    font-size: 8px;
+    letter-spacing: .1em;
+  }
+
+  .app-shell.is-playing .stat-card strong {
+    font-size: 18px;
+  }
+
   .app-shell.is-playing .screen-frame {
-    width: min(100%, calc(100dvh - 235px));
+    width: min(100%, calc(100dvh - 305px));
     margin-inline: auto;
     padding: 5px;
   }
