@@ -1,4 +1,4 @@
-const CACHE_NAME = "snake-hybrid-offline-v5";
+const CACHE_NAME = "snake-hybrid-offline-v6";
 const APP_FILES = [
   "/",
   "/index.html",
@@ -48,6 +48,18 @@ self.addEventListener("fetch", event => {
   }
 
   if (request.method !== "GET") return;
+  if (url.pathname.endsWith(".js") || url.pathname.endsWith(".css")) {
+    event.respondWith(
+      fetch(request).then(response => {
+        if (response.ok) {
+          const copy = response.clone();
+          caches.open(CACHE_NAME).then(cache => cache.put(request, copy));
+        }
+        return response;
+      }).catch(() => caches.match(request).then(cached => cached || Response.error()))
+    );
+    return;
+  }
   event.respondWith(
     caches.match(request).then(cached => {
       if (cached) return cached;
