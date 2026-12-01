@@ -1,4 +1,4 @@
-.tetris-shell { max-width: 960px; }
+.tetris-shell { max-width: 960px; padding-top: 4px; }
 .back-games { display: inline-block; margin: 8px 0 12px; color: var(--lime); text-decoration: none; font-size: 10px; font-weight: 900; letter-spacing: .1em; }
 .tetris-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(240px, .7fr); gap: 22px; align-items: start; max-width: 760px; margin: auto; }
 .tetris-main { min-width: 0; }
@@ -28,7 +28,7 @@
   .tetris-shell { padding: 6px 12px 18px; }
   .tetris-layout { grid-template-columns: 1fr; gap: 12px; max-width: 430px; }
   .tetris-layout .side-column { grid-template-columns: 1fr 1fr; }
-  .tetris-frame { width: min(75%, calc((100dvh - 390px) / 2), 248px); }
+  .tetris-frame { width: min(92%, calc((100dvh - 330px) / 2), 300px); }
   .tetris-stats { gap: 6px; margin-bottom: 7px; }
   .tetris-stats .stat-card { min-height: 41px; padding: 6px 7px; }
   .tetris-stats .stat-card strong { font-size: 13px; }
