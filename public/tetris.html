@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101812">
+  <meta name="description" content="Tetris retrô: encaixe os blocos e complete linhas.">
+  <title>Tetris • Arcade Retrô</title>
+  <link rel="icon" href="/snake-hybrid-icon-180x180.png" type="image/png" sizes="180x180">
+  <link rel="stylesheet" href="/style.css?v=9">
+  <link rel="stylesheet" href="/tetris.css?v=1">
+</head>
+<body>
+  <main class="app-shell tetris-shell">
+    <a class="back-games" href="/">← ESCOLHER JOGO</a>
+    <section class="intro">
+      <p class="eyebrow">ARCADE RETRÔ</p>
+      <h1><span>TETRIS</span></h1>
+      <p class="intro-copy">Encaixe as peças, complete linhas e marque pontos.</p>
+    </section>
+    <section class="tetris-layout">
+      <div class="tetris-main">
+        <div class="tetris-stats">
+          <div class="stat-card"><span>PONTOS</span><strong id="tetris-score">000000</strong></div>
+          <div class="stat-card"><span>LINHAS</span><strong id="tetris-lines">00</strong></div>
+          <div class="stat-card"><span>NÍVEL</span><strong id="tetris-level">01</strong></div>
+        </div>
+        <div class="screen-frame tetris-frame">
+          <div class="screen-topline"><span>TETRIS</span><span id="tetris-state">PRONTO</span></div>
+          <div class="screen-bezel tetris-bezel">
+            <canvas id="tetris-board" width="300" height="600" aria-label="Tabuleiro de Tetris"></canvas>
+            <div class="tetris-overlay" id="tetris-overlay">
+              <div class="tetris-overlay-card">
+                <span class="overlay-icon">▦</span>
+                <h2 id="tetris-overlay-title">Tetris</h2>
+                <p id="tetris-overlay-text">Complete linhas encaixando as peças. Não deixe os blocos chegarem ao topo!</p>
+                <button class="primary-button" id="tetris-start" type="button">JOGAR AGORA →</button>
+              </div>
+            </div>
+          </div>
+          <div class="screen-bottom"><span>● BLOCK ARCADE</span><span>v1.0.0</span></div>
+        </div>
+        <div class="tetris-controls">
+          <div class="controls-hint"><span>CONTROLES</span><span>TECLADO / TOQUE</span></div>
+          <div class="tetris-pad">
+            <button type="button" data-tetris="rotate" aria-label="Girar peça">↻</button>
+            <button type="button" data-tetris="left" aria-label="Mover para esquerda">◀</button>
+            <button type="button" data-tetris="down" aria-label="Descer peça">▼</button>
+            <button type="button" data-tetris="right" aria-label="Mover para direita">▶</button>
+          </div>
+          <button class="drop-button" id="tetris-drop" type="button">⬇ QUEDA RÁPIDA</button>
+          <button class="pause-game-button" id="tetris-pause" type="button">Ⅱ PAUSAR</button>
+          <p class="mobile-tip">← → mover • ↑ girar • ↓ descer • Espaço: queda rápida</p>
+        </div>
+      </div>
+      <aside class="side-column">
+        <section class="panel">
+          <div class="panel-heading"><span class="panel-icon">⌁</span><h2>Como jogar</h2></div>
+          <p>Encaixe as peças para completar linhas horizontais. Cada linha completa desaparece e aumenta sua pontuação.</p>
+          <div class="key-row"><kbd>←</kbd><kbd>→</kbd><span>Mover</span></div>
+          <div class="key-row"><kbd>↑</kbd><span>Girar peça</span></div>
+          <div class="key-row"><kbd>↓</kbd><span>Descer mais rápido</span></div>
+          <div class="key-row"><kbd>ESPAÇO</kbd><span>Queda rápida</span></div>
+          <div class="key-row"><kbd>P</kbd><span>Pausar</span></div>
+        </section>
+        <section class="panel">
+          <div class="panel-heading"><span class="panel-icon">★</span><h2>Recorde local</h2></div>
+          <p>Seu melhor resultado fica salvo neste dispositivo.</p>
+          <strong class="tetris-best" id="tetris-best">000000</strong>
+        </section>
+      </aside>
+    </section>
+    <footer><span>FEITO PARA QUEM SENTE SAUDADE DOS PIXELS.</span><span>ARCADE RETRÔ</span></footer>
+  </main>
+  <script src="/tetris.js?v=1"></script>
+</body>
+</html>
