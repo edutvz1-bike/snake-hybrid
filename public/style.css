@@ -1011,3 +1011,12 @@ body {
   pointer-events: none;
 }
 .phase-countdown.hidden { display: none !important; }
+
+
+/* Indicadores de pontuação no topo do Snake e pequeno respiro para display/controles. */
+.ranking-best-card strong { color: var(--lime); }
+@media (max-width:760px) {
+  .app-shell.is-playing .game-column { padding-top: 8px; }
+  .app-shell.is-playing .screen-frame { margin-top: 6px; }
+  .app-shell.is-playing .controls-area { margin-top: 16px; }
+}
