@@ -974,6 +974,19 @@ body {
   text-align: center;
 }
 .site-footer strong { color: var(--lime); }
+.site-footer a { color: var(--lime); text-decoration: none; }
+.site-footer a:hover { text-decoration: underline; }
+.site-footer > div + div { margin-top: 5px; }
+@media (max-width: 760px) {
+  .app-shell:not(.game-selected) {
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+  }
+  .app-shell:not(.game-selected) .intro { margin-top: auto; }
+  .app-shell:not(.game-selected) .game-selector { margin-top: auto; margin-bottom: auto; }
+  .app-shell:not(.game-selected) .site-footer { margin-top: auto; padding-bottom: max(20px, env(safe-area-inset-bottom)); }
+}
 @media (max-width: 760px) {
   .site-footer { font-size: 12px; }
 }
