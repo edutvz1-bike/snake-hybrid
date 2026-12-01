@@ -778,3 +778,16 @@ body {
 
 /* Indicador claro da modalidade ativa na moldura da tela. */
 #mode-label { color: var(--lime); font-weight: 900; }
+
+
+/* Snake Mini: tela horizontal monocromática inspirada no LCD do Nokia 3310. */
+.screen-bezel.is-mini {
+  aspect-ratio: 12 / 7;
+  background: #b5c99a;
+}
+.screen-bezel.is-mini canvas {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto;
+  object-fit: fill;
+}
