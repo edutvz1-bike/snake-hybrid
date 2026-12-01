@@ -990,3 +990,8 @@ body {
 @media (max-width: 760px) {
   .site-footer { font-size: 12px; }
 }
+
+
+/* Controle de volume sempre acessível também durante a partida no celular. */
+.controls-toolbar { display:flex; justify-content:flex-end; margin-bottom:10px; }
+.controls-toolbar .arcade-toggle-button { min-width:100px; }
