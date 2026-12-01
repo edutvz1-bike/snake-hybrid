@@ -89,3 +89,27 @@
   .tetris-stats .stat-card span { font-size:7px; }
   .tetris-stats .stat-card strong { font-size:11px; }
 }
+
+
+/* Tela de fim de jogo inspirada na experiência do Snake 3310. */
+.tetris-overlay-card { max-height:100%; overflow-y:auto; overscroll-behavior:contain; }
+.tetris-overlay-card .overlay-actions { display:flex; gap:7px; margin-top:10px; }
+.tetris-overlay-card .overlay-actions .primary-button { flex:1 1 auto; }
+.tetris-overlay-card .gameover-exit-button[hidden],
+.tetris-overlay-card [hidden] { display:none!important; }
+.tetris-overlay-card .ranking-view-button { width:100%; margin:9px 0 3px; }
+.tetris-gameover-ranking { width:100%; margin-top:8px; }
+.tetris-gameover-ranking[hidden],.tetris-monetization[hidden] { display:none!important; }
+.tetris-gameover-ranking .tetris-ranking-panel { display:block; width:100%; padding:10px; }
+.tetris-gameover-ranking .leaderboard { max-height:150px; overflow-y:auto; }
+.tetris-monetization { display:grid; gap:8px; margin-top:10px; text-align:left; }
+.tetris-monetization .ad-slot { min-height:48px; }
+.tetris-monetization .donation-box { padding:9px; }
+.tetris-monetization .donation-box p { font-size:9px; }
+@media(max-width:700px) {
+  .tetris-overlay-card { padding:12px 10px; }
+  .tetris-overlay-card h2 { font-size:20px; }
+  .tetris-overlay-card p { margin:5px 0; font-size:10px; }
+  .tetris-overlay-card .primary-button,.tetris-overlay-card .gameover-exit-button { padding:9px 7px; font-size:8px; }
+  .tetris-monetization .pix-row code { font-size:8px; }
+}
