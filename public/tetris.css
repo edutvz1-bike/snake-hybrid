@@ -171,3 +171,7 @@
   .tetris-overlay.gameover-window .tetris-overlay-card { width: min(100%, 420px); padding: 16px 13px; }
   .tetris-games-button { justify-self: stretch; text-align: center; min-height: 36px; padding: 9px 12px; }
 }
+
+
+/* Botão de retorno em duas linhas para permanecer visível na coluna lateral. */
+.tetris-games-button { display:flex; width:100%; max-width:100%; min-width:0; white-space:normal; line-height:1.25; text-align:center; justify-content:center; padding:9px 8px; }
