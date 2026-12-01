@@ -1,0 +1,119 @@
+(() => {
+  const canvas = document.getElementById("tetris-board");
+  const ctx = canvas.getContext("2d");
+  const overlay = document.getElementById("tetris-overlay");
+  const title = document.getElementById("tetris-overlay-title");
+  const message = document.getElementById("tetris-overlay-text");
+  const startButton = document.getElementById("tetris-start");
+  const stateEl = document.getElementById("tetris-state");
+  const scoreEl = document.getElementById("tetris-score");
+  const linesEl = document.getElementById("tetris-lines");
+  const levelEl = document.getElementById("tetris-level");
+  const bestEl = document.getElementById("tetris-best");
+  const COLS = 10, ROWS = 20, SIZE = 30;
+  const COLORS = { I:"#8fae70", O:"#617d48", T:"#3e6038", S:"#78935a", Z:"#526d42", J:"#9bb47c", L:"#304d30" };
+  const SHAPES = {
+    I:[[1,1,1,1]], O:[[1,1],[1,1]], T:[[0,1,0],[1,1,1]],
+    S:[[0,1,1],[1,1,0]], Z:[[1,1,0],[0,1,1]],
+    J:[[1,0,0],[1,1,1]], L:[[0,0,1],[1,1,1]]
+  };
+  let board, piece, score=0, lines=0, level=1, best=Number(localStorage.getItem("retro-tetris-best-v1")||0);
+  let running=false, paused=false, gameOver=false, loop=0, last=0, dropCounter=0;
+  bestEl.textContent = String(best).padStart(6,"0");
+  function emptyBoard(){ return Array.from({length:ROWS},()=>Array(COLS).fill(null)); }
+  function newPiece(){
+    const keys=Object.keys(SHAPES), type=keys[Math.floor(Math.random()*keys.length)];
+    const shape=SHAPES[type].map(row=>row.slice());
+    return {type,shape,x:Math.floor((COLS-shape[0].length)/2),y:0};
+  }
+  function collide(p,dx=0,dy=0,shape=p.shape){
+    for(let y=0;y<shape.length;y++) for(let x=0;x<shape[y].length;x++) if(shape[y][x]){
+      const nx=p.x+x+dx, ny=p.y+y+dy;
+      if(nx<0||nx>=COLS||ny>=ROWS||(ny>=0&&board[ny][nx])) return true;
+    }
+    return false;
+  }
+  function reset(){
+    board=emptyBoard(); score=0; lines=0; level=1; gameOver=false; paused=false;
+    scoreEl.textContent="000000"; linesEl.textContent="00"; levelEl.textContent="01";
+    piece=newPiece(); draw();
+  }
+  function start(){
+    if(gameOver) reset();
+    overlay.classList.add("hidden"); running=true; paused=false; stateEl.textContent="EM JOGO";
+    last=performance.now(); cancelAnimationFrame(loop); loop=requestAnimationFrame(update);
+  }
+  function finish(){
+    running=false; gameOver=true; cancelAnimationFrame(loop); stateEl.textContent="FIM DE JOGO";
+    if(score>best){best=score;localStorage.setItem("retro-tetris-best-v1",String(best));bestEl.textContent=String(best).padStart(6,"0");}
+    title.textContent="Fim de jogo!";
+    message.textContent="Você fez "+score+" pontos e completou "+lines+" linhas.";
+    startButton.textContent="JOGAR NOVAMENTE →"; overlay.classList.remove("hidden");
+  }
+  function rotate(){
+    const rotated=piece.shape[0].map((_,i)=>piece.shape.map(row=>row[i]).reverse());
+    if(!collide(piece,0,0,rotated)) piece.shape=rotated;
+    else if(!collide(piece,-1,0,rotated)){piece.x--;piece.shape=rotated;}
+    else if(!collide(piece,1,0,rotated)){piece.x++;piece.shape=rotated;}
+    draw();
+  }
+  function lock(){
+    piece.shape.forEach((row,y)=>row.forEach((value,x)=>{if(value&&piece.y+y>=0)board[piece.y+y][piece.x+x]=COLORS[piece.type];}));
+    let cleared=0;
+    for(let y=ROWS-1;y>=0;y--) if(board[y].every(Boolean)){board.splice(y,1);board.unshift(Array(COLS).fill(null));cleared++;y++;}
+    if(cleared){const points=[0,100,300,500,800][cleared]||cleared*200;score+=points*level;lines+=cleared;level=Math.floor(lines/10)+1;scoreEl.textContent=String(score).padStart(6,"0");linesEl.textContent=String(lines).padStart(2,"0");levelEl.textContent=String(level).padStart(2,"0");}
+    piece=newPiece();
+    if(collide(piece)) finish();
+  }
+  function move(dx,dy=0){if(!running||paused)return;if(!collide(piece,dx,dy)){piece.x+=dx;piece.y+=dy;draw();return true;}if(dy===1)lock();return false;}
+  function softDrop(){if(!running||paused)return;if(move(0,1)){score++;scoreEl.textContent=String(score).padStart(6,"0");}}
+  function hardDrop(){if(!running||paused)return;let distance=0;while(!collide(piece,0,1)){piece.y++;distance++;}score+=distance*2;scoreEl.textContent=String(score).padStart(6,"0");lock();draw();}
+  function update(now){
+    if(!running||paused)return;
+    const delta=now-last;last=now;dropCounter+=delta;
+    if(dropCounter>Math.max(90,850-(level-1)*65)){move(0,1);dropCounter=0;}
+    draw();loop=requestAnimationFrame(update);
+  }
+  function drawCell(x,y,color){
+    const px=x*SIZE,py=y*SIZE;
+    ctx.fillStyle=color;ctx.fillRect(px+1,py+1,SIZE-2,SIZE-2);
+    ctx.fillStyle="rgba(230,244,210,.28)";ctx.fillRect(px+3,py+3,SIZE-6,3);
+    ctx.strokeStyle="rgba(25,48,25,.55)";ctx.strokeRect(px+1.5,py+1.5,SIZE-3,SIZE-3);
+  }
+  function draw(){
+    ctx.fillStyle="#b5c99a";ctx.fillRect(0,0,canvas.width,canvas.height);
+    ctx.fillStyle="#a9c08d";ctx.fillRect(0,0,canvas.width,canvas.height);
+    ctx.strokeStyle="rgba(39,60,39,.14)";ctx.lineWidth=1;
+    for(let x=0;x<=COLS;x++){ctx.beginPath();ctx.moveTo(x*SIZE,0);ctx.lineTo(x*SIZE,canvas.height);ctx.stroke();}
+    for(let y=0;y<=ROWS;y++){ctx.beginPath();ctx.moveTo(0,y*SIZE);ctx.lineTo(canvas.width,y*SIZE);ctx.stroke();}
+    board?.forEach((row,y)=>row.forEach((color,x)=>{if(color)drawCell(x,y,color);}));
+    if(piece)piece.shape.forEach((row,y)=>row.forEach((value,x)=>{if(value&&piece.y+y>=0)drawCell(piece.x+x,piece.y+y,COLORS[piece.type]);}));
+    ctx.strokeStyle="#273c27";ctx.lineWidth=3;ctx.strokeRect(1.5,1.5,canvas.width-3,canvas.height-3);
+  }
+  function pause(){
+    if(!running&&!paused)return;
+    paused=!paused;
+    if(paused){running=false;cancelAnimationFrame(loop);stateEl.textContent="PAUSADO";title.textContent="Pausa";message.textContent="Sua partida está esperando.";startButton.textContent="CONTINUAR →";overlay.classList.remove("hidden");}
+    else start();
+  }
+  function action(name){
+    if(!running||paused)return;
+    if(name==="left")move(-1,0);
+    if(name==="right")move(1,0);
+    if(name==="down")softDrop();
+    if(name==="rotate")rotate();
+  }
+  startButton.addEventListener("click",start);
+  document.querySelectorAll("[data-tetris]").forEach(button=>button.addEventListener("click",()=>action(button.dataset.tetris)));
+  document.getElementById("tetris-drop").addEventListener("click",hardDrop);
+  document.getElementById("tetris-pause").addEventListener("click",pause);
+  document.addEventListener("keydown",event=>{
+    if(event.target instanceof HTMLElement&&/^(INPUT|TEXTAREA|SELECT)$/.test(event.target.tagName))return;
+    const keys={ArrowLeft:"left",ArrowRight:"right",ArrowDown:"down",ArrowUp:"rotate"};
+    if(keys[event.key]){event.preventDefault();action(keys[event.key]);}
+    if(event.code==="Space"){event.preventDefault();hardDrop();}
+    if(event.key.toLowerCase()==="p")pause();
+    if(event.key==="Enter"&&!running)start();
+  });
+  reset();
+})();
