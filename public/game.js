@@ -35,7 +35,7 @@
   const CLASSIC_CELLS = 24;
   const SHORT_CELLS = 16;
   let CELLS = CLASSIC_CELLS;
-  let CELL = canvas.width / CELLS;
+  let CELL = canvas.width / CLASSIC_CELLS;
   let boardOffset = 0;
   let gameMode = "classic";
   const modePicker = document.getElementById("mode-picker");
@@ -50,7 +50,7 @@
   function formatScore(value) { return String(value).padStart(3, "0"); }
   function configureBoard() {
     CELLS = gameMode === "short" ? SHORT_CELLS : CLASSIC_CELLS;
-    CELL = canvas.width / CELLS;
+    CELL = canvas.width / CLASSIC_CELLS;
     boardOffset = (canvas.width - CELLS * CELL) / 2;
   }
   function randomFood() {
