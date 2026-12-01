@@ -792,3 +792,20 @@ body {
   aspect-ratio: auto;
   object-fit: contain;
 }
+
+
+/* Correção definitiva da proporção do Snake Mini: 24 x 14 células.
+   O quadro e o canvas usam a mesma proporção para impedir o corte da última fileira. */
+.screen-bezel.is-mini {
+  width: 100% !important;
+  height: auto !important;
+  aspect-ratio: 12 / 7 !important;
+  overflow: hidden;
+}
+.screen-bezel.is-mini canvas {
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  aspect-ratio: 12 / 7 !important;
+  object-fit: fill !important;
+}
