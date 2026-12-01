@@ -33,17 +33,13 @@
   // Cadastre a chave PIX aqui antes de publicar a monetização.
   const PIX_KEY = "53c3f6ec-93e4-4287-983f-ea927c897f61";
 
-  const CLASSIC_COLS = 24;
-  const CLASSIC_ROWS = 24;
   const MINI_COLS = 24;
   const MINI_ROWS = 14;
-  let CELLS_X = CLASSIC_COLS;
-  let CELLS_Y = CLASSIC_ROWS;
-  let CELL = canvas.width / CLASSIC_COLS;
+  let CELLS_X = MINI_COLS;
+  let CELLS_Y = MINI_ROWS;
+  let CELL = canvas.width / MINI_COLS;
   const screenBezel = document.querySelector(".screen-bezel");
   let boardOffset = 0;
-  let gameMode = "classic";
-  const modePicker = document.getElementById("mode-picker");
   const STORAGE_KEY = "snake-hybrid-best-v1";
   let snake, food, direction, nextDirection, score, best = Number(localStorage.getItem(STORAGE_KEY) || 0);
   let running = false, paused = false, gameOver = false, phaseTransition = false, phase = 1, timer = null, soundOn = true;
@@ -54,13 +50,13 @@
 
   function formatScore(value) { return String(value).padStart(3, "0"); }
   function configureBoard() {
-    CELLS_X = gameMode === "mini" ? MINI_COLS : CLASSIC_COLS;
-    CELLS_Y = gameMode === "mini" ? MINI_ROWS : CLASSIC_ROWS;
+    CELLS_X = MINI_COLS;
+    CELLS_Y = MINI_ROWS;
     CELL = canvas.width / CELLS_X;
     canvas.height = CELLS_Y * CELL;
     boardOffset = 0;
-    screenBezel.classList.toggle("is-mini", gameMode === "mini");
-    modeLabel.textContent = gameMode === "mini" ? "SNAKE MINI • 3310" : "SNAKE CLÁSSICO";
+    screenBezel.classList.add("is-mini");
+    modeLabel.textContent = "SNAKE 3310";
   }
   function randomFood() {
     let point;
@@ -83,7 +79,6 @@
   function start() {
     if (submitPanel.parentElement === overlayCard) appShell.insertBefore(submitPanel, gameLayout);
     appShell.classList.add("is-playing");
-    modePicker.hidden = true;
     gameoverExitButton.hidden = true;
     if (phaseTransition) {
       phaseTransition = false;
@@ -321,18 +316,6 @@
     if (Math.max(Math.abs(dx),Math.abs(dy))>18) setDirection(Math.abs(dx)>Math.abs(dy)?(dx>0?"right":"left"):(dy>0?"down":"up"));
     touchStart=null;
   });
-  document.querySelectorAll(".mode-option").forEach(button => {
-    button.addEventListener("click", () => {
-      if (running || paused) return;
-      gameMode = button.dataset.mode;
-      document.querySelectorAll(".mode-option").forEach(option => {
-        const selected = option === button;
-        option.classList.toggle("selected", selected);
-        option.setAttribute("aria-pressed", String(selected));
-      });
-      reset();
-    });
-  });
   startButton.addEventListener("click", () => { if (paused) pause(); else start(); });
   gameoverExitButton.addEventListener("click", () => {
     overlay.classList.remove("hidden");
@@ -341,9 +324,8 @@
     showWorldRankingButton.hidden = true;
     gameoverExitButton.hidden = true;
     if (submitPanel.parentElement === overlayCard) appShell.insertBefore(submitPanel, gameLayout);
-    overlayTitle.textContent = "Escolha sua pista";
-    overlayText.textContent = "Escolha entre a pista clássica e o formato compacto inspirado no Nokia 3310.";
-    modePicker.hidden = false;
+    overlayTitle.textContent = "Snake 3310";
+    overlayText.textContent = "A versão retrô inspirada no Nokia 3310. Pegue a comida, cresça e evite as paredes e seu próprio corpo.";
     startButton.textContent = "JOGAR AGORA →";
     stateEl.textContent = "PRONTO";
     appShell.classList.remove("is-playing");
