@@ -8,7 +8,7 @@
   <title>Tetris • Arcade Retrô</title>
   <link rel="icon" href="/snake-hybrid-icon-180x180.png" type="image/png" sizes="180x180">
   <link rel="stylesheet" href="/style.css?v=9">
-  <link rel="stylesheet" href="/tetris.css?v=8">
+  <link rel="stylesheet" href="/tetris.css?v=9">
 </head>
 <body>
   <main class="app-shell tetris-shell">
@@ -46,7 +46,7 @@
           <div class="screen-bottom"><span>● BLOCK ARCADE</span><span>v1.0.0</span></div>
         </div>
         <div class="tetris-controls">
-          <div class="controls-hint"><span>CONTROLES</span><span>TECLADO / TOQUE</span></div>
+          <div class="controls-hint"><span>CONTROLES</span><button id="tetris-sound-toggle" class="tetris-sound-toggle" type="button" aria-pressed="true">♫ SOM ON</button></div>
           <div class="tetris-pad">
             <button type="button" data-tetris="rotate" aria-label="Girar peça">↻</button>
             <button type="button" data-tetris="left" aria-label="Mover para esquerda">◀</button>
@@ -90,6 +90,6 @@
       </aside>
     </section>
   </main>
-  <script src="/tetris.js?v=5"></script>
+  <script src="/tetris.js?v=6"></script>
 </body>
 </html>
