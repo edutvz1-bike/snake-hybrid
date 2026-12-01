@@ -33,9 +33,9 @@
   .tetris-stats .stat-card { min-height: 41px; padding: 6px 7px; }
   .tetris-stats .stat-card strong { font-size: 13px; }
   .tetris-controls { margin-top: 9px; padding: 7px; }
-  .tetris-pad { width: min(188px, 68vw); height: 84px; gap: 5px; margin: 8px auto 6px; }
-  .tetris-pad button { font-size: 18px; border-radius: 7px; }
-  .drop-button,.tetris-controls .pause-game-button { width: min(188px, 68vw); min-height: 32px; margin: 6px auto; font-size: 9px; }
+  .tetris-pad { width: min(246px, 82vw); height: 116px; gap: 8px; margin: 10px auto 8px; }
+  .tetris-pad button { min-width: 64px; min-height: 52px; font-size: 25px; border-radius: 9px; }
+  .drop-button,.tetris-controls .pause-game-button { width: min(220px, 78vw); min-height: 40px; margin: 7px auto; font-size: 10px; }
   .tetris-controls .mobile-tip,.mobile-tip { font-size: 9px; margin: 5px 0 0; }
   .tetris-layout .side-column { display: none; }
   .tetris-layout .side-column .panel { padding: 12px; }
