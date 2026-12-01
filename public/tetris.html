@@ -8,18 +8,13 @@
   <title>Tetris • Arcade Retrô</title>
   <link rel="icon" href="/snake-hybrid-icon-180x180.png" type="image/png" sizes="180x180">
   <link rel="stylesheet" href="/style.css?v=9">
-  <link rel="stylesheet" href="/tetris.css?v=4">
+  <link rel="stylesheet" href="/tetris.css?v=5">
 </head>
 <body>
   <main class="app-shell tetris-shell">
     <a class="back-games" href="/">← ESCOLHER JOGO</a>
     <section class="tetris-layout">
       <div class="tetris-main">
-        <div class="tetris-stats">
-          <div class="stat-card"><span>PONTOS</span><strong id="tetris-score">000000</strong></div>
-          <div class="stat-card"><span>LINHAS</span><strong id="tetris-lines">00</strong></div>
-          <div class="stat-card"><span>NÍVEL</span><strong id="tetris-level">01</strong></div>
-        </div>
         <div class="screen-frame tetris-frame">
           <div class="screen-topline"><span>TETRIS</span><span id="tetris-state">PRONTO</span></div>
           <div class="screen-bezel tetris-bezel">
@@ -43,12 +38,30 @@
             <button type="button" data-tetris="down" aria-label="Descer peça">▼</button>
             <button type="button" data-tetris="right" aria-label="Mover para direita">▶</button>
           </div>
-          <button class="drop-button" id="tetris-drop" type="button">⬇ QUEDA RÁPIDA</button>
           <button class="pause-game-button" id="tetris-pause" type="button">Ⅱ PAUSAR</button>
-          <p class="mobile-tip">← → mover • ↑ girar • ↓ descer • Espaço: queda rápida</p>
+          <p class="mobile-tip">← → mover • ↑ girar • segure ↓ para queda rápida</p>
         </div>
       </div>
       <aside class="side-column">
+        <section class="panel tetris-stats-panel" aria-label="Estatísticas da partida">
+          <div class="panel-heading"><span class="panel-icon">▦</span><h2>Partida</h2></div>
+          <div class="tetris-stats">
+            <div class="stat-card"><span>PONTOS</span><strong id="tetris-score">000000</strong></div>
+            <div class="stat-card"><span>LINHAS</span><strong id="tetris-lines">00</strong></div>
+            <div class="stat-card"><span>NÍVEL</span><strong id="tetris-level">01</strong></div>
+          </div>
+          <span class="tetris-best-label">RECORDE LOCAL</span><strong class="tetris-best" id="tetris-best">000000</strong>
+        </section>
+        <section class="panel tetris-ranking-panel">
+          <div class="panel-heading"><span class="panel-icon">♛</span><h2>Ranking mundial</h2></div>
+          <label class="tetris-rank-label" for="tetris-player-name">SEU NOME</label>
+          <input id="tetris-player-name" class="tetris-rank-input" maxlength="16" placeholder="Nome no ranking" autocomplete="nickname">
+          <button id="tetris-submit-score" class="tetris-rank-submit" type="button" disabled>ENVIAR PONTUAÇÃO</button>
+          <p id="tetris-submit-status" class="tetris-rank-note">Finalize uma partida para enviar seus pontos.</p>
+          <ol id="tetris-leaderboard" class="leaderboard"><li class="ranking-empty">Carregando ranking...</li></ol>
+          <button id="tetris-refresh-ranking" class="text-button" type="button">ATUALIZAR ↻</button>
+          <p id="tetris-ranking-note" class="tetris-rank-note">Melhores pontuações do Tetris.</p>
+        </section>
         <section class="panel">
           <div class="panel-heading"><span class="panel-icon">⌁</span><h2>Como jogar</h2></div>
           <p>Encaixe as peças para completar linhas horizontais. Cada linha completa desaparece e aumenta sua pontuação.</p>
@@ -67,6 +80,6 @@
     </section>
     <footer><span>FEITO PARA QUEM SENTE SAUDADE DOS PIXELS.</span><span>ARCADE RETRÔ</span></footer>
   </main>
-  <script src="/tetris.js?v=1"></script>
+  <script src="/tetris.js?v=2"></script>
 </body>
 </html>
