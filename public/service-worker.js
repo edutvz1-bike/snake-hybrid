@@ -1,4 +1,4 @@
-const CACHE_NAME = "snake-hybrid-offline-v6";
+const CACHE_NAME = "snake-hybrid-offline-v7";
 const APP_FILES = [
   "/",
   "/index.html",
