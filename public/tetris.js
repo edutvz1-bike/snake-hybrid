@@ -70,7 +70,7 @@
     startButton.textContent="JOGAR NOVAMENTE →";
     exitButton.hidden=false; showRankingButton.hidden=false;
     leaderboard.hidden=true;
-    gameoverRanking.hidden=true;
+    gameoverRanking.hidden=false;
     gameoverRanking.append(rankingPanel);
     monetization.hidden=false;
     overlay.classList.remove("hidden");
@@ -150,9 +150,10 @@
   startButton.addEventListener("click",start);
   exitButton.addEventListener("click",()=>{ window.location.href="/"; });
   showRankingButton.addEventListener("click",()=>{
-    leaderboard.hidden=false;
-    gameoverRanking.hidden=false;
-    loadTetrisLeaderboard();
+    const opening=leaderboard.hidden;
+    leaderboard.hidden=!opening;
+    showRankingButton.textContent=opening?"OCULTAR RANKING":"VER RANKING MUNDIAL";
+    if(opening) loadTetrisLeaderboard();
     gameoverRanking.scrollIntoView({block:"nearest",behavior:"smooth"});
   });
   document.getElementById("tetris-copy-pix").addEventListener("click",async()=>{
