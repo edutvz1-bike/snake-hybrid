@@ -809,3 +809,26 @@ body {
   aspect-ratio: 12 / 7 !important;
   object-fit: fill !important;
 }
+
+
+/* Ajuste pedido: janela um pouco mais baixa e comandos 20% maiores. */
+@media (max-width: 760px) {
+  .app-shell.is-playing .screen-frame {
+    margin-top: 12px;
+    width: min(100%, calc(100dvh - 270px));
+  }
+  .app-shell.is-playing .dpad {
+    width: min(276px, 80vw);
+    height: 209px;
+    gap: 10px;
+  }
+  .app-shell.is-playing .dir {
+    min-width: 70px;
+    min-height: 65px;
+    font-size: 35px;
+  }
+  .app-shell.is-playing .pause-game-button {
+    width: min(228px, 70vw);
+    min-height: 48px;
+  }
+}
