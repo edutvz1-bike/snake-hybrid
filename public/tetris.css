@@ -113,3 +113,20 @@
   .tetris-overlay-card .primary-button,.tetris-overlay-card .gameover-exit-button { padding:9px 7px; font-size:8px; }
   .tetris-monetization .pix-row code { font-size:8px; }
 }
+
+
+/* Na tela de jogo, mostrar somente a classificação; cadastro fica no Game Over. */
+.tetris-ranking-panel .tetris-rank-instruction { display:none; }
+.tetris-layout .side-column .tetris-ranking-panel .tetris-rank-label,
+.tetris-layout .side-column .tetris-ranking-panel .tetris-rank-input,
+.tetris-layout .side-column .tetris-ranking-panel .tetris-rank-submit,
+.tetris-layout .side-column .tetris-ranking-panel #tetris-submit-status { display:none!important; }
+.tetris-layout .side-column .tetris-ranking-panel .tetris-rank-instruction {
+  display:block; margin:7px 0; color:var(--muted); font-size:9px; line-height:1.4;
+}
+.tetris-gameover-ranking .tetris-rank-instruction { display:none!important; }
+.tetris-frame { margin:10px auto 0; }
+@media(max-width:700px) {
+  .tetris-shell { padding-top:22px; }
+  .tetris-frame { margin-top:10px; }
+}
