@@ -995,3 +995,19 @@ body {
 /* Controle de volume sempre acessível também durante a partida no celular. */
 .controls-toolbar { display:flex; justify-content:flex-end; margin-bottom:10px; }
 .controls-toolbar .arcade-toggle-button { min-width:100px; }
+
+
+/* Contagem regressiva da próxima fase diretamente no display do Snake. */
+.phase-countdown {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  color: #1e3521;
+  background: rgba(181, 201, 154, .42);
+  font: 900 clamp(64px, 18vw, 112px)/1 ui-monospace, SFMono-Regular, Menlo, monospace;
+  text-shadow: 0 2px 0 rgba(255,255,255,.35);
+  pointer-events: none;
+}
+.phase-countdown.hidden { display: none !important; }
