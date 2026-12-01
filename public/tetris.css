@@ -137,3 +137,37 @@
 
 /* Alinha o topo dos painéis laterais ao topo do display do Tetris. */
 .tetris-layout > .side-column { margin-top:10px; }
+
+
+/* Game Over em uma janela modal independente do display do tabuleiro. */
+.tetris-overlay.gameover-window {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: grid;
+  place-items: center;
+  overflow-x: hidden;
+  overflow-y: auto;
+  padding: max(16px, env(safe-area-inset-top)) 12px max(18px, env(safe-area-inset-bottom));
+  background: #071009ed;
+  -webkit-overflow-scrolling: touch;
+}
+.tetris-overlay.gameover-window.hidden { display: none !important; }
+.tetris-overlay.gameover-window .tetris-overlay-card {
+  width: min(100%, 440px);
+  max-height: none;
+  overflow: visible;
+  margin: auto;
+  padding: 20px;
+}
+.tetris-games-button {
+  display: inline-block;
+  align-self: flex-start;
+  margin: 0 0 4px;
+  text-decoration: none;
+}
+@media(max-width:700px) {
+  .tetris-overlay.gameover-window { padding: max(12px, env(safe-area-inset-top)) 10px max(16px, env(safe-area-inset-bottom)); }
+  .tetris-overlay.gameover-window .tetris-overlay-card { width: min(100%, 420px); padding: 16px 13px; }
+  .tetris-games-button { justify-self: stretch; text-align: center; min-height: 36px; padding: 9px 12px; }
+}
