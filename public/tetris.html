@@ -8,7 +8,7 @@
   <title>Tetris • Arcade Retrô</title>
   <link rel="icon" href="/snake-hybrid-icon-180x180.png" type="image/png" sizes="180x180">
   <link rel="stylesheet" href="/style.css?v=9">
-  <link rel="stylesheet" href="/tetris.css?v=6">
+  <link rel="stylesheet" href="/tetris.css?v=7">
 </head>
 <body>
   <main class="app-shell tetris-shell">
@@ -24,7 +24,22 @@
                 <span class="overlay-icon">▦</span>
                 <h2 id="tetris-overlay-title">Tetris</h2>
                 <p id="tetris-overlay-text">Complete linhas encaixando as peças. Não deixe os blocos chegarem ao topo!</p>
-                <button class="primary-button" id="tetris-start" type="button">JOGAR AGORA →</button>
+                <div class="overlay-actions">
+                  <button class="primary-button" id="tetris-start" type="button">JOGAR AGORA →</button>
+                  <button class="gameover-exit-button" id="tetris-exit" type="button" hidden>VOLTAR</button>
+                </div>
+                <button class="ranking-view-button" id="tetris-show-ranking" type="button" hidden>VER RANKING MUNDIAL</button>
+                <section class="tetris-gameover-ranking" id="tetris-gameover-ranking" hidden></section>
+                <section class="monetization tetris-monetization" id="tetris-monetization" hidden aria-label="Apoie o Tetris">
+                  <div class="ad-slot"><span class="ad-label">PUBLICIDADE</span><span>Espaço reservado para anúncio</span></div>
+                  <div class="donation-box">
+                    <strong>❤️ Apoie o Tetris</strong>
+                    <p>Gostou do jogo? Sua contribuição ajuda a manter o projeto.</p>
+                    <span class="pix-label">CHAVE PIX</span>
+                    <div class="pix-row"><code id="tetris-pix-key">53c3f6ec-93e4-4287-983f-ea927c897f61</code><button id="tetris-copy-pix" type="button">COPIAR</button></div>
+                    <p id="tetris-pix-status" class="pix-status" aria-live="polite">Copie a chave e faça o pagamento pelo aplicativo do seu banco.</p>
+                  </div>
+                </section>
               </div>
             </div>
           </div>
@@ -74,6 +89,6 @@
       </aside>
     </section>
   </main>
-  <script src="/tetris.js?v=3"></script>
+  <script src="/tetris.js?v=4"></script>
 </body>
 </html>
