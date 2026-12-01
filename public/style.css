@@ -959,3 +959,21 @@ body {
   white-space: nowrap;
   touch-action: manipulation;
 }
+
+
+/* Rodapé da tela de seleção, seguindo o estilo editorial do Treino Lab. */
+.site-footer {
+  display: block;
+  margin-top: 28px;
+  padding: 25px 10px;
+  border-top: 1px solid #253228;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: normal;
+  text-align: center;
+}
+.site-footer strong { color: var(--lime); }
+@media (max-width: 760px) {
+  .site-footer { font-size: 12px; }
+}
