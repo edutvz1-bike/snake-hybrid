@@ -1,8 +1,13 @@
-const CACHE_NAME = "snake-hybrid-offline-v11";
+const CACHE_NAME = "snake-hybrid-offline-v12";
 const APP_FILES = [
   "/",
   "/index.html",
   "/style.css",
+  "/style.css?v=9",
+  "/game.js?v=6",
+  "/selection.js?v=1",
+  "/tetris.css?v=1",
+  "/tetris.js?v=1",
   "/game.js",
   "/selection.js",
   "/tetris.html",
