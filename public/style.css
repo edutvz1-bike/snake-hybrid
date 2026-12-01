@@ -775,3 +775,6 @@ body {
   .mode-option { padding: 10px 5px; }
   .mode-option strong { font-size: 8px; }
 }
+
+/* Indicador claro da modalidade ativa na moldura da tela. */
+#mode-label { color: var(--lime); font-weight: 900; }
