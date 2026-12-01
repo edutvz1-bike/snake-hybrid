@@ -732,3 +732,46 @@ body {
     margin-bottom: 10px;
   }
 }
+
+
+/* Seletor de modalidades: pista clássica ou percurso curto. */
+.mode-picker {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin: 15px 0 4px;
+}
+.mode-picker[hidden] { display: none !important; }
+.mode-option {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  min-height: 72px;
+  padding: 11px 8px;
+  border: 1px solid #405542;
+  border-radius: 8px;
+  color: #dce8d9;
+  background: #101a13;
+}
+.mode-option strong {
+  color: #dce8d9;
+  font-size: 9px;
+  letter-spacing: .04em;
+}
+.mode-option span {
+  color: #91a88f;
+  font-size: 9px;
+}
+.mode-option.selected {
+  border-color: var(--lime);
+  background: #263b29;
+  box-shadow: inset 0 0 0 1px #b8f36b55;
+}
+.mode-option.selected strong { color: var(--lime); }
+.mode-option:focus-visible { outline: 2px solid var(--lime); outline-offset: 2px; }
+@media (max-width: 380px) {
+  .mode-picker { gap: 6px; }
+  .mode-option { padding: 10px 5px; }
+  .mode-option strong { font-size: 8px; }
+}
