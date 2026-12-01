@@ -3,6 +3,7 @@
   const canvas = document.getElementById("game");
   const ctx = canvas.getContext("2d");
   const overlay = document.getElementById("overlay");
+  const phaseCountdown = document.getElementById("phase-countdown");
   const overlayCard = overlay.querySelector(".overlay-card");
   const gameLayout = document.querySelector(".game-layout");
   const submitPanel = document.getElementById("submit-panel");
@@ -42,7 +43,7 @@
   let boardOffset = 0;
   const STORAGE_KEY = "snake-hybrid-best-v1";
   let snake, food, direction, nextDirection, score, best = Number(localStorage.getItem(STORAGE_KEY) || 0);
-  let running = false, paused = false, gameOver = false, phaseTransition = false, phase = 1, timer = null, soundOn = true;
+  let running = false, paused = false, gameOver = false, phaseTransition = false, countdownActive = false, phase = 1, timer = null, countdownTimer = null, soundOn = true;
   let audioContext = null, lastScore = 0, touchStart = null;
 
   bestEl.textContent = formatScore(best);
@@ -84,8 +85,7 @@
       phaseTransition = false;
       overlay.classList.add("hidden");
       monetization.classList.add("hidden");
-      running = true; paused = false; stateEl.textContent = "EM JOGO";
-      schedule();
+      startPhaseCountdown();
       return;
     }
     if (gameOver || !snake) reset();
@@ -93,6 +93,30 @@
     overlay.classList.add("hidden");
     running = true; paused = false; stateEl.textContent = "EM JOGO";
     schedule();
+  }
+  function startPhaseCountdown() {
+    clearInterval(countdownTimer);
+    countdownActive = true;
+    running = false;
+    paused = false;
+    let remaining = 3;
+    phaseCountdown.textContent = String(remaining);
+    phaseCountdown.classList.remove("hidden");
+    stateEl.textContent = "PREPARE-SE";
+    countdownTimer = setInterval(() => {
+      remaining -= 1;
+      if (remaining > 0) {
+        phaseCountdown.textContent = String(remaining);
+        return;
+      }
+      clearInterval(countdownTimer);
+      countdownTimer = null;
+      countdownActive = false;
+      phaseCountdown.classList.add("hidden");
+      running = true;
+      stateEl.textContent = "EM JOGO";
+      schedule();
+    }, 1000);
   }
   function schedule() {
     clearTimeout(timer);
@@ -128,7 +152,7 @@
   }
   function endGame() {
     appShell.classList.remove("is-playing");
-    running = false; gameOver = true; clearTimeout(timer); stateEl.textContent = "FIM DE JOGO";
+    running = false; gameOver = true; clearTimeout(timer); clearInterval(countdownTimer); countdownTimer = null; countdownActive = false; phaseCountdown.classList.add("hidden"); stateEl.textContent = "FIM DE JOGO";
     sound("over");
     overlayTitle.textContent = "Fim de jogo!";
     overlayText.textContent = `Você fez ${score} ponto${score === 1 ? "" : "s"}. Tente bater seu recorde!`;
@@ -180,7 +204,7 @@
     const candidate = map[dir]; if (!candidate) return;
     if (candidate.x === -direction.x && candidate.y === -direction.y) return;
     nextDirection = candidate;
-    if (!running && !gameOver) start();
+    if (!running && !gameOver && !countdownActive) start();
   }
   function draw() {
     ctx.fillStyle = "#b5c99a";
@@ -316,7 +340,7 @@
     if (Math.max(Math.abs(dx),Math.abs(dy))>18) setDirection(Math.abs(dx)>Math.abs(dy)?(dx>0?"right":"left"):(dy>0?"down":"up"));
     touchStart=null;
   });
-  startButton.addEventListener("click", () => { if (paused) pause(); else start(); });
+  startButton.addEventListener("click", () => { if (paused) pause(); else if (!countdownActive) start(); });
   gameoverExitButton.addEventListener("click", () => {
     overlay.classList.remove("hidden");
     monetization.classList.add("hidden");
@@ -329,6 +353,7 @@
     startButton.textContent = "JOGAR AGORA →";
     stateEl.textContent = "PRONTO";
     appShell.classList.remove("is-playing");
+    clearInterval(countdownTimer); countdownTimer = null; countdownActive = false; phaseCountdown.classList.add("hidden");
   });
   pauseGameButton.addEventListener("click", () => {
     if (running && !paused) pause();
