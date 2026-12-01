@@ -104,16 +104,48 @@
     if(name==="rotate")rotate();
   }
   startButton.addEventListener("click",start);
-  document.querySelectorAll("[data-tetris]").forEach(button=>button.addEventListener("click",()=>action(button.dataset.tetris)));
+  document.querySelectorAll("[data-tetris]").forEach(button=>{if(button!==downButton)button.addEventListener("click",()=>action(button.dataset.tetris));});
   document.getElementById("tetris-drop").addEventListener("click",hardDrop);
   document.getElementById("tetris-pause").addEventListener("click",pause);
   document.addEventListener("keydown",event=>{
     if(event.target instanceof HTMLElement&&/^(INPUT|TEXTAREA|SELECT)$/.test(event.target.tagName))return;
     const keys={ArrowLeft:"left",ArrowRight:"right",ArrowDown:"down",ArrowUp:"rotate"};
     if(keys[event.key]){event.preventDefault();action(keys[event.key]);}
+    if(event.key==="ArrowDown"){event.preventDefault();action("down");}
     if(event.code==="Space"){event.preventDefault();hardDrop();}
     if(event.key.toLowerCase()==="p")pause();
     if(event.key==="Enter"&&!running)start();
   });
+  async function loadTetrisLeaderboard(){
+    rankingNote.textContent="Carregando ranking...";
+    try{
+      const response=await fetch("/api/leaderboard?game=tetris",{cache:"no-store"});
+      if(!response.ok)throw new Error("Falha ao consultar ranking");
+      const data=await response.json(); leaderboard.replaceChildren();
+      if(!data.scores?.length){
+        const li=document.createElement("li");li.className="ranking-empty";li.textContent="Ainda não há pontuações. Seja o primeiro!";leaderboard.append(li);
+      }else data.scores.slice(0,10).forEach((entry,index)=>{
+        const li=document.createElement("li");
+        const rank=document.createElement("span");rank.className="rank-number";rank.textContent=String(index+1).padStart(2,"0");
+        const name=document.createElement("span");name.className="rank-name";name.textContent=entry.name;
+        const points=document.createElement("strong");points.className="rank-score";points.textContent=entry.score;
+        li.append(rank,name,points);leaderboard.append(li);
+      });
+      rankingNote.textContent="Ranking mundial do Tetris atualizado.";
+    }catch(_){rankingNote.textContent="Não foi possível carregar. Verifique a conexão.";}
+  }
+  async function submitTetrisScore(){
+    const name=rankName.value.trim().replace(/\s+/g," ").slice(0,16);
+    if(!name||!lastScore){submitStatus.textContent="Informe um nome válido após uma partida.";return;}
+    submitRank.disabled=true;submitStatus.textContent="Enviando pontuação...";
+    try{
+      const response=await fetch("/api/scores",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name,score:lastScore,game:"tetris"})});
+      const data=await response.json();if(!response.ok)throw new Error(data.error||"Falha no envio");
+      submitStatus.textContent="Pontuação enviada ao ranking mundial!";await loadTetrisLeaderboard();
+    }catch(_){submitStatus.textContent="Não foi possível enviar. Tente novamente.";submitRank.disabled=false;}
+  }
+  submitRank.addEventListener("click",submitTetrisScore);
+  document.getElementById("tetris-refresh-ranking").addEventListener("click",loadTetrisLeaderboard);
   reset();
+  loadTetrisLeaderboard();
 })();
