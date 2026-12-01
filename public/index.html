@@ -12,7 +12,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Snake 3310">
-  <link rel="stylesheet" href="/style.css?v=13">
+  <link rel="stylesheet" href="/style.css?v=14">
 </head>
 <body>
   <main class="app-shell">
@@ -65,6 +65,7 @@
           <div class="screen-topline"><span id="mode-label">SNAKE 3310</span><span id="game-state">PRONTO</span></div>
           <div class="screen-bezel">
             <canvas id="game" width="480" height="480" aria-label="Área do jogo Snake"></canvas>
+            <div id="phase-countdown" class="phase-countdown hidden" aria-live="assertive" aria-label="O jogo continua em três segundos">3</div>
             <div id="overlay" class="overlay">
               <div class="overlay-card">
                 <span class="overlay-icon">▦</span>
@@ -140,7 +141,7 @@
 
     <footer class="site-footer"><div>Idealizado e desenvolvido por <strong>Eduardo Tavares</strong></div><div><a href="https://www.instagram.com/eduardotavares_/" target="_blank" rel="noopener noreferrer">@eduardotavares_</a></div><div>© 2026 · Todos os direitos reservados.</div></footer>
   </main>
-  <script src="/game.js?v=6"></script>
+  <script src="/game.js?v=7"></script>
   <script src="/selection.js?v=1"></script>
 </body>
 </html>
