@@ -28,7 +28,15 @@
   .tetris-shell { padding: 6px 12px 18px; }
   .tetris-layout { grid-template-columns: 1fr; gap: 12px; max-width: 430px; }
   .tetris-layout .side-column { grid-template-columns: 1fr 1fr; }
-  .tetris-frame { width: min(100%, calc(100dvh - 300px), 330px); }
+  .tetris-frame { width: min(75%, calc((100dvh - 390px) / 2), 248px); }
+  .tetris-stats { gap: 6px; margin-bottom: 7px; }
+  .tetris-stats .stat-card { min-height: 41px; padding: 6px 7px; }
+  .tetris-stats .stat-card strong { font-size: 13px; }
+  .tetris-controls { margin-top: 9px; padding: 7px; }
+  .tetris-pad { width: min(188px, 68vw); height: 84px; gap: 5px; margin: 8px auto 6px; }
+  .tetris-pad button { font-size: 18px; border-radius: 7px; }
+  .drop-button,.tetris-controls .pause-game-button { width: min(188px, 68vw); min-height: 32px; margin: 6px auto; font-size: 9px; }
+  .tetris-controls .mobile-tip,.mobile-tip { font-size: 9px; margin: 5px 0 0; }
   .tetris-controls { padding: 10px; }
   .tetris-pad { height: 112px; }
   .tetris-layout .side-column .panel { padding: 12px; }
