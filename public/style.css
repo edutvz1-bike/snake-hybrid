@@ -832,3 +832,22 @@ body {
     min-height: 48px;
   }
 }
+
+
+/* Correção definitiva: o display acompanha a altura real do canvas 24x14.
+   Não usar altura percentual nem aspect-ratio na moldura, pois isso corta a última fileira. */
+.screen-bezel.is-mini {
+  width: 100% !important;
+  height: auto !important;
+  min-height: 0 !important;
+  aspect-ratio: auto !important;
+  overflow: visible !important;
+}
+.screen-bezel.is-mini canvas {
+  display: block !important;
+  width: 100% !important;
+  height: auto !important;
+  max-height: none !important;
+  aspect-ratio: 12 / 7 !important;
+  object-fit: contain !important;
+}
