@@ -79,10 +79,21 @@
   function hardDrop(){if(!running||paused)return;let distance=0;while(!collide(piece,0,1)){piece.y++;distance++;}score+=distance*2;scoreEl.textContent=String(score).padStart(6,"0");lock();draw();}
   let holdTimer=null;
   function stopHold(){if(holdTimer!==null){clearInterval(holdTimer);holdTimer=null;}}
-  function startHoldDown(event){event.preventDefault();if(!running||paused)return;try{event.currentTarget.setPointerCapture(event.pointerId);}catch(_){}stopHold();softDrop();holdTimer=setInterval(softDrop,55);}
+  function startHoldDown(event){
+    if(event.button!==undefined&&event.button!==0)return;
+    event.preventDefault();
+    if(!running||paused)return;
+    stopHold();
+    softDrop();
+    holdTimer=setInterval(softDrop,75);
+  }
   const downButton=document.querySelector('[data-tetris="down"]');
   downButton.addEventListener("pointerdown",startHoldDown);
-  ["pointerup","pointercancel","lostpointercapture"].forEach(type=>downButton.addEventListener(type,stopHold));
+  // Escuta a soltura globalmente: o ponteiro pode terminar fora do botão.
+  window.addEventListener("pointerup",stopHold,true);
+  window.addEventListener("pointercancel",stopHold,true);
+  window.addEventListener("mouseup",stopHold,true);
+  window.addEventListener("touchend",stopHold,true);
   window.addEventListener("blur",stopHold);
   document.addEventListener("visibilitychange",()=>{if(document.hidden)stopHold();});
   function update(now){
