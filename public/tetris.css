@@ -37,8 +37,7 @@
   .tetris-pad button { font-size: 18px; border-radius: 7px; }
   .drop-button,.tetris-controls .pause-game-button { width: min(188px, 68vw); min-height: 32px; margin: 6px auto; font-size: 9px; }
   .tetris-controls .mobile-tip,.mobile-tip { font-size: 9px; margin: 5px 0 0; }
-  .tetris-controls { padding: 10px; }
-  .tetris-pad { height: 112px; }
+  .tetris-layout .side-column { display: none; }
   .tetris-layout .side-column .panel { padding: 12px; }
   .tetris-layout .side-column .panel p { font-size: 10px; }
 }
