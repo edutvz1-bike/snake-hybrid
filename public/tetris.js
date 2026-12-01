@@ -99,13 +99,15 @@
     leaderboard.hidden=false;
     showRankingButton.hidden=true; exitButton.hidden=true;
     gameoverRanking.hidden=true; monetization.hidden=true;
-    overlay.classList.add("hidden"); running=true; paused=false; stateEl.textContent="EM JOGO";\n    playSound("start");
+    overlay.classList.add("hidden"); running=true; paused=false; stateEl.textContent="EM JOGO";
+    playSound("start");
     last=performance.now(); cancelAnimationFrame(loop); loop=requestAnimationFrame(update);
   }
   function finish(){
     running=false; gameOver=true; cancelAnimationFrame(loop); stateEl.textContent="FIM DE JOGO";
     if(score>best){best=score;localStorage.setItem("retro-tetris-best-v1",String(best));bestEl.textContent=String(best).padStart(6,"0");}
-    lastScore=score; submitRank.disabled=score<1;\n    playSound("over");
+    lastScore=score; submitRank.disabled=score<1;
+    playSound("over");
     submitStatus.textContent=score>0?"Digite seu nome e envie sua pontuação para o ranking mundial.":"Faça uma partida com pontos para participar do ranking.";
     title.textContent="Fim de jogo!";
     message.textContent="Você fez "+score+" pontos e completou "+lines+" linhas.";
