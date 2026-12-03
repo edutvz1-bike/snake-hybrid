@@ -92,5 +92,14 @@
   </main>
   <script src="/tetris.js?v=6"></script>
   <script src="/no-zoom.js?v=1"></script>
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("/service-worker.js").catch(() => {
+          console.warn("Não foi possível ativar o modo offline neste navegador.");
+        });
+      });
+    }
+  </script>
 </body>
 </html>
