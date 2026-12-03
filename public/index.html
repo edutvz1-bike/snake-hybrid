@@ -12,14 +12,14 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Snake 3310">
-  <link rel="stylesheet" href="/style.css?v=16">
+  <link rel="stylesheet" href="/style.css?v=18">
 </head>
 <body>
   <main class="app-shell">
     <section class="intro">
       <p class="eyebrow">EDIÇÃO RETRÔ • WEB ARCADE</p>
       <h1>O clássico está <span>de volta.</span></h1>
-      <p class="intro-copy">Uma viagem à era dos pixels com dois clássicos para jogar no celular.</p>
+      <p class="intro-copy">Uma viagem à era dos pixels com dois clássicos para jogar no celular ou no computador.</p>
     </section>
 
 
@@ -27,15 +27,32 @@
       <p class="selector-kicker">ARCADE RETRÔ</p>
       <h2>Escolha seu jogo</h2>
       <p class="selector-copy">Dois clássicos para matar a saudade.</p>
+      <p class="platform-note"><span aria-hidden="true">▣</span> Jogue no celular ou no computador</p>
       <div class="game-cards">
         <button class="game-choice snake-choice" id="choose-snake" type="button">
-          <span class="choice-art snake-art" aria-hidden="true"><span>▰</span><span>●</span><span>▰</span></span>
+          <span class="choice-art snake-art" aria-hidden="true">
+            <svg viewBox="0 0 150 112" role="img">
+              <rect x="35" y="5" width="80" height="102" rx="13" fill="#26392b" stroke="#78966a" stroke-width="3"/>
+              <rect x="43" y="17" width="64" height="57" rx="4" fill="#b5c99a" stroke="#101a13" stroke-width="4"/>
+              <path d="M53 29h8v8h-8zm8 8h8v8h-8zm8 0h8v8h-8zm8 8h8v8h-8zm8 0h8v8h-8z" fill="#304d30"/>
+              <circle cx="96" cy="33" r="4" fill="#304d30"/>
+              <circle cx="75" cy="89" r="7" fill="#101a13" stroke="#78966a" stroke-width="2"/>
+              <path d="M53 82h14m16 0h14" stroke="#78966a" stroke-width="3" stroke-linecap="round"/>
+            </svg>
+          </span>
           <strong>SNAKE 3310</strong>
           <small>Guie a cobrinha e bata seu recorde.</small>
           <span class="choice-cta">JOGAR SNAKE →</span>
         </button>
         <a class="game-choice tetris-choice" href="/tetris.html">
-          <span class="choice-art tetris-art" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+          <span class="choice-art tetris-art" aria-hidden="true">
+            <svg viewBox="0 0 150 112" role="img">
+              <rect x="28" y="9" width="94" height="94" rx="8" fill="#18271b" stroke="#78966a" stroke-width="3"/>
+              <path d="M42 23h18v18H42z M60 23h18v18H60z M78 23h18v18H78z M78 41h18v18H78z M42 59h18v18H42z M60 59h18v18H60z M78 59h18v18H78z M96 59h12v18H96z M60 77h18v14H60z M78 77h18v14H78z" fill="#b5c99a" stroke="#405c3c" stroke-width="2"/>
+              <path d="M42 23h18v18H42z M60 23h18v18H60z M78 23h18v18H78z" fill="#8da96e"/>
+              <path d="M42 88h66" stroke="#78966a" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </span>
           <strong>TETRIS</strong>
           <small>Encaixe as peças e complete linhas.</small>
           <span class="choice-cta">JOGAR TETRIS →</span>
