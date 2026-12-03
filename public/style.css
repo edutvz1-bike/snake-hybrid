@@ -1093,3 +1093,10 @@ body {
   .platform-note { margin: -8px 0 14px; font-size: 9px; }
   .choice-art { width: 132px; height: 98px; transform: scale(.94); }
 }
+
+
+/* Mantém os dois SVGs do seletor no mesmo quadro, sem encolher o Tetris na grade antiga. */
+.choice-art.tetris-art {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+}
