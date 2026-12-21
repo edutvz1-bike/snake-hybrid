@@ -1100,3 +1100,6 @@ body {
   grid-template-columns: minmax(0, 1fr);
   grid-template-rows: minmax(0, 1fr);
 }
+
+/* Três jogos no seletor principal. */
+@media (min-width: 561px) { .game-cards { grid-template-columns: repeat(3, minmax(0,1fr)); } }
