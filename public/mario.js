@@ -36,7 +36,7 @@
     // colinas
     for(let i=0;i<9;i++){let x=i*260-camera*.55;ctx.fillStyle="#62b66b";ctx.fillRect(x,190,110,40);ctx.fillRect(x+18,178,74,12);ctx.fillStyle="#3c9958";ctx.fillRect(x+35,190,12,12);ctx.fillRect(x+68,202,12,12)}
     // solo e plataformas
-    ctx.fillStyle="#9b633b";ctx.fillRect(0,ground,W,H-ground);ctx.fillStyle="#5ab64d";ctx.fillRect(0,ground,W,8);
+    ctx.fillStyle="#9b633b";let startGround=0;[...pits].sort((a,b)=>a.x-b.x).forEach(p=>{if(p.x>startGround){ctx.fillRect(startGround-camera,ground,p.x-startGround,H-ground);ctx.fillStyle="#5ab64d";ctx.fillRect(startGround-camera,ground,p.x-startGround,8)}startGround=p.x+p.w});if(startGround<worldWidth){ctx.fillStyle="#9b633b";ctx.fillRect(startGround-camera,ground,worldWidth-startGround,H-ground);ctx.fillStyle="#5ab64d";ctx.fillRect(startGround-camera,ground,worldWidth-startGround,8)}
     for(let x=0;x<worldWidth;x+=32){if(pits.some(p=>x+32>p.x&&x<p.x+p.w))continue;rect(x,ground+12,30,18,"#b87943");rect(x+4,ground+15,5,5,"#7b482e");rect(x+20,ground+22,6,5,"#7b482e")}
     platforms.forEach(p=>{rect(p.x,p.y,p.w,9,"#d69a42");rect(p.x,p.y+9,p.w,9,"#a96535");for(let x=p.x+5;x<p.x+p.w-3;x+=18)rect(x,p.y+3,5,3,"#f5c35d")});
     // canos
